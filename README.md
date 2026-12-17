@@ -7,7 +7,7 @@ Live at **https://aarav2006648.github.io/** once published.
 1. Sign in to GitHub as **Aarav2006648**.
 2. Create a new **public** repository named exactly `Aarav2006648.github.io`.
    That exact name gives you the clean address `aarav2006648.github.io` with no extra folder in the URL.
-3. Click **Add file → Upload files** and drag in *everything inside this folder*: `index.html`, `404.html`, `favicon.svg`, `robots.txt`, `sitemap.xml`, `.nojekyll`, and the `assets` and `demos` folders. Click **Commit changes**.
+3. Click **Add file → Upload files** and drag in *everything inside this folder*: `index.html`, `404.html`, `favicon.svg`, `robots.txt`, `sitemap.xml`, `.nojekyll`, the Google verification file, and the `assets`, `demos` and `js` folders. Click **Commit changes**.
    (Windows hides `.nojekyll`. If you can't see it, skip it. The site still works.)
 4. Go to **Settings → Pages**. Under *Build and deployment* choose **Deploy from a branch**, branch `main`, folder `/ (root)`, then **Save**.
 5. Wait 1–2 minutes and open https://aarav2006648.github.io/
@@ -34,6 +34,8 @@ What's already built in for SEO:
 - Person structured data (schema.org), so Google knows the page is about you, what you do and where
 - Social preview image and text for WhatsApp, LinkedIn and Instagram links (`assets/og-cover.png`)
 - `robots.txt`, `sitemap.xml`, a canonical URL, fast WebP images and a mobile-first layout
+
+Animations use GSAP (ScrollTrigger, SplitText) and Lenis, stored locally in `js/`. With reduced-motion turned on, the page shows a plain, still version.
 
 Things that help most after that:
 - Link to the site from your **GitHub profile**, **LinkedIn**, **Instagram bio** and **CV**. Links from profiles that already rank for your name are the strongest signal.
