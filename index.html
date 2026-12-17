@@ -184,7 +184,7 @@ a{color:inherit}h1,h2,h3,h4{margin:0;font-weight:inherit}
 </style>
 <nav class="tabs" aria-label="Sections"><div class="wrap">
 <a class="mono" href="#top">aarav<b>@</b>chhoja</a>
-<a href="#about" data-s="about">About</a><a href="#builder" data-s="builder">The Builder</a><a href="#defender" data-s="defender">The Defender</a><a href="#screens" data-s="screens">Screens</a><a href="#contact" data-s="contact">Contact</a>
+<a href="#about" data-s="about">About</a><a href="#builder" data-s="builder">The Builder</a><a href="#defender" data-s="defender">The Defender</a><a href="#screens" data-s="screens">Live tour</a><a href="#contact" data-s="contact">Contact</a>
 </div></nav>
 
 <!-- ============ ABOUT ============ -->
@@ -319,6 +319,7 @@ a{color:inherit}h1,h2,h3,h4{margin:0;font-weight:inherit}
 .cf-a{margin:6px 0 0;font-size:14px;color:var(--dim)}
 .cf-d{margin:12px 0 14px;font-size:15px;color:var(--mut);flex:1}
 .ill{background:#041a24;padding:14px;display:flex;flex-direction:column;gap:10px;overflow:hidden;font-size:12.5px}
+.ill-f{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:auto}.ill-f span{background:#0a3040;padding:8px 10px;color:var(--dim);font-size:12px;line-height:1.3}.ill-f b{display:block;font:600 18px var(--disp);color:#fff}
 .ill-h{display:flex;justify-content:space-between;font:500 12px var(--mono);color:var(--ice)}
 .ill-h em{font-style:normal;color:var(--dim)}
 .ill table{width:100%;border-collapse:collapse;font-size:12.5px}
@@ -336,6 +337,9 @@ a{color:inherit}h1,h2,h3,h4{margin:0;font-weight:inherit}
 .r-nav button:hover{background:var(--hot);border-color:var(--hot)}
 .hzon .rail-t{overflow:visible;width:max-content;scroll-snap-type:none}
 .hzon .r-nav{display:none}
+.r-prog{display:none;align-items:center;gap:16px;padding:18px clamp(16px,4.5vw,56px) 0;font-size:14px;color:var(--dim)}
+.r-prog b{flex:1;max-width:360px;height:3px;background:var(--line)}.r-prog i{display:block;height:100%;background:var(--hot);transform-origin:left;transform:scaleX(0)}
+.hzon .r-prog{display:flex}
 .note{font-size:13px;color:var(--dim);margin:0}
 /* process */
 .proc{margin-top:clamp(100px,12vw,160px);padding-bottom:clamp(90px,11vw,150px)}
@@ -371,7 +375,7 @@ a{color:inherit}h1,h2,h3,h4{margin:0;font-weight:inherit}
 <tr><td>Member A</td><td>Monthly</td><td><span class="pill y">Active</span></td><td>✓ Present</td></tr>
 <tr><td>Member B</td><td>Quarterly</td><td><span class="pill y">Active</span></td><td>✓ Present</td></tr>
 <tr><td>Member C</td><td>Monthly</td><td><span class="pill w">Renews in 3 days</span></td><td>—</td></tr>
-<tr><td>Member D</td><td>Drop-in</td><td><span class="pill n">Expired</span></td><td>✓ Present</td></tr></tbody></table></div>
+<tr><td>Member D</td><td>Drop-in</td><td><span class="pill n">Expired</span></td><td>✓ Present</td></tr></tbody></table><div class="ill-f"><span><b>3 / 4</b>present today</span><span><b>1</b>renewal due</span><span><b>1</b>expired, flagged</span></div></div>
 <div class="cf-b"><h4>AceTrack</h4><p class="cf-a">Badminton club · Dubai</p><p class="cf-d">A membership and attendance web app. Coaches mark who turned up from a phone at the side of the court, and the club sees who is a member and who needs to renew, with no paper register.</p><p class="note">Illustration with sample data; member names are kept private.</p></div></article>
 <article class="cf"><div class="cf-top"><span>case_02 · client</span><span>Python automation</span></div>
 <div class="ill" aria-label="Illustration of the Cataloguing Sync app"><div class="ill-h"><span>Cataloguing Sync</span><em>illustration</em></div>
@@ -389,6 +393,7 @@ a{color:inherit}h1,h2,h3,h4{margin:0;font-weight:inherit}
 <button class="shot" type="button" data-walk="waste" data-i="1" aria-label="Play the waste forecasting walkthrough"><img src="assets/img/waste-dashboard.webp" alt="Power BI waste forecasting dashboard" width="1121" height="748" loading="lazy"></button>
 <div class="cf-b"><h4>Waste forecasting</h4><p class="cf-a">Business Process Support · Power BI &amp; Python</p><p class="cf-d">Analysis of 321 local authorities for a waste-management client: forecasting, clustering and a what-if predictions board.</p><button class="lk" type="button" data-walk="waste">Walkthrough <span>→</span></button></div></article>
 </div></div>
+<div class="r-prog" aria-hidden="true"><span>Keep scrolling: the cases slide across</span><b><i id="rpI"></i></b></div>
 <div class="r-nav"><button type="button" id="rp" aria-label="Previous case">←</button><button type="button" id="rn" aria-label="Next case">→</button></div>
 </div>
 <div class="wrap proc"><h2 class="ttl sp" style="font-size:clamp(38px,5.4vw,86px)">From first chat <em>to launch</em></h2>
@@ -546,19 +551,37 @@ next   Hands-on labs in penetration testing,
 </ol></div>
 </div></section>
 
-<!-- ============ SCREENS GALLERY ============ -->
+<!-- ============ LIVE TOUR ============ -->
 <style>
 .gal{padding:clamp(90px,11vw,150px) 0;background:var(--bg2);border-top:1px solid var(--line);position:relative;overflow:hidden}
-.gg{columns:3 280px;column-gap:18px;margin-top:50px}
-.gi{margin:0 0 18px;break-inside:avoid}
-.gi .shot{border:1px solid var(--line)}
-.gi figcaption{display:flex;justify-content:space-between;gap:10px;padding:8px 2px 0;font-size:13.5px;color:var(--dim)}
-.gi figcaption b{font-weight:500;color:var(--ice2)}
+.tour{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:clamp(40px,6vw,70px)}
+.tl-l{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.tl-l button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;width:100%;padding:16px 4px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--mut);text-align:left;font:inherit;cursor:pointer;position:relative;min-height:44px}
+.tl-l button b{font:500 clamp(20px,1.8vw,26px)/1.15 var(--disp);letter-spacing:-.02em;color:var(--iv)}
+.tl-l button span{grid-column:1/-1;font-size:14.5px;line-height:1.45;display:none}
+.tl-l button i{font:500 13px var(--mono);color:var(--dim);font-style:normal;align-self:center}
+.tl-l button::before{content:"";position:absolute;left:-14px;top:22px;width:6px;height:6px;background:var(--hot);opacity:0;transition:opacity .3s}
+.tl-l button.on b{color:var(--hot)}.tl-l button.on span{display:block}.tl-l button.on::before{opacity:1}
+.tl-l button:hover b{color:#fff}
+.tr-v{position:relative;padding-right:clamp(40px,8vw,110px);padding-bottom:30px}
+.vp{aspect-ratio:1440/822;overflow-y:auto;background:#000;scrollbar-width:thin;scrollbar-color:var(--hot) #041a24;overscroll-behavior:contain}
+.vp img{width:100%;height:auto;min-height:100%;object-fit:cover;object-position:top;display:block;transition:opacity .35s}
+.tr-v .phone{width:clamp(110px,22%,200px)}
+.ph-vp{aspect-ratio:9/18;overflow-y:auto;scrollbar-width:none}.ph-vp::-webkit-scrollbar{display:none}
+.ph-vp img{width:100%;height:auto;display:block;aspect-ratio:auto!important;object-fit:fill}
+.hint{display:flex;justify-content:flex-start;gap:24px;flex-wrap:wrap;margin-top:14px;font-size:14px;color:var(--dim)}
+.hint a{color:var(--ice2)}
+@media(max-width:900px){.tour{grid-template-columns:1fr}.tl-l{display:flex;overflow-x:auto;border:0;gap:8px;scrollbar-width:none}.tl-l li{flex:none}.tl-l button{display:block;padding:10px 16px;border:1px solid var(--line2);border-radius:30px}.tl-l button b{font-size:16px}.tl-l button i,.tl-l button span,.tl-l button.on span,.tl-l button::before{display:none}.tl-l button.on{background:var(--hot);border-color:var(--hot)}.tl-l button.on b{color:#fff}}
 </style>
 <section class="gal" id="screens"><div class="grid-bg" aria-hidden="true"></div><div class="wrap" style="position:relative">
-<h2 class="ttl sp">On <em>screen</em></h2>
-<p class="lede rv">Real screens from the work above. Tap any one to step through the project.</p>
-<div class="gg" id="gg"></div>
+<h2 class="ttl sp">Take a <em>live tour</em></h2>
+<p class="lede rv">Click through the real Dance Central Dubai site page by page, and scroll inside the browser like you would on the real thing.</p>
+<div class="tour">
+<ul class="tl-l" id="tlL"></ul>
+<div class="tr-v"><div class="win"><div class="bar"><i></i><i></i><i></i><span class="url" id="tUrl">dancecentraldubai.ae</span></div><div class="vp" id="vp" data-lenis-prevent tabindex="0" aria-label="Scrollable page preview"><img id="tImg" src="assets/img/dc-home.webp" alt="Dance Central Dubai home page" loading="lazy"></div></div>
+<div class="phone"><div class="ph-vp" data-lenis-prevent tabindex="0" aria-label="Scrollable phone preview"><img src="assets/img/dc-mobile.webp" alt="Dance Central Dubai on a phone" loading="lazy"></div></div>
+<div class="hint"><span>Scroll inside the screens ↓</span><a href="https://dancecentraldubai.ae">Open the real site ↗</a></div></div>
+</div>
 </div></section>
 
 <!-- ============ CONTACT TICKET ============ -->
@@ -590,7 +613,8 @@ next   Hands-on labs in penetration testing,
 .tk .btn{width:100%;margin-top:24px;background:#06222e;color:#fff;border:0}
 .tk .btn:hover{background:var(--hot)}
 .tk-n{margin:12px 0 0;font-size:13px;color:#3d6474}
-.giant{font:600 clamp(64px,15vw,250px)/.85 var(--disp);letter-spacing:-.06em;text-align:center;margin-top:clamp(90px,11vw,150px);white-space:nowrap;overflow:hidden;padding-bottom:.08em}
+.giant{font:600 clamp(56px,12vw,210px)/.88 var(--disp);letter-spacing:-.05em;text-align:center;margin-top:clamp(90px,11vw,150px);white-space:nowrap;padding:0 .04em .1em;overflow:hidden}
+@media(max-width:640px){.giant{white-space:normal;font-size:21vw}.giant span{display:block}}
 .giant span{display:inline-block}
 .giant .h{color:var(--hot)}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid var(--line);margin-top:30px;padding-top:22px;font-size:13.5px;color:var(--dim)}
@@ -660,9 +684,13 @@ dc:{t:"Dance Central Dubai",s:[["dc-home","The home page opens with the studio's
 cert:{t:"Google Cybersecurity Professional Certificate",s:[["google-cert","Awarded September 2025 after nine Google courses on Coursera. Verify it at coursera.org/verify/professional-cert/GIMNR2IZUKOW."]]}
 };
 
-/* gallery */
-const GAL=[["dc","dc-home","Dance Central Dubai","Website"],["gateway","gateway-1","Wi-Fi gateway","Security"],["tiger","tiger-classes","Tiger Martial Arts","Website"],["waste","waste-forecast","Waste forecasting","Power BI"],["prime","prime-hifi-dest","Prime Tours","Figma"],["dc","dc-mobile","Dance Central on mobile","Website"],["gateway","gateway-5","Blocked on public Wi-Fi","Security"],["dc","dc-vaganza","Dance Vaganza page","Website"],["prime","prime-planner","Trip planner","Figma"],["waste","waste-clusters","Clustering","Python"],["tiger","tiger-home","Tiger home page","Website"],["cert","google-cert","Google certificate","Credential"]];
-$("#gg").innerHTML=GAL.map(([k,f,t,c])=>{const i=WT[k].s.findIndex(x=>x[0]===f);return `<figure class="gi"><button class="shot" type="button" data-walk="${k}" data-i="${i}" aria-label="Open ${t}"><img src="assets/img/${f}.webp" alt="${t}" loading="lazy"></button><figcaption><b>${t}</b><span>${c}</span></figcaption></figure>`}).join("");
+/* live tour */
+const TOUR=[["dc-home","Home","/","Opens with the studio's own stage video and one action: book a free class on WhatsApp."],["dc-about","About","/about","The mission and the numbers parents look for: a 4.9 Google rating, 1000+ students, three Dance Vaganza seasons."],["dc-classes","Classes","/classes","Find Your Groove: every class style with times for each branch, and a quick switch to the Mira schedule."],["dc-vaganza","Dance Vaganza","/dance-vaganza","A page for the studio's annual show, with each season's story and photos."],["dc-gallery","Gallery","/gallery","Real performances from the studio's students."]];
+const tlL=$("#tlL"),tImg=$("#tImg"),vp=$("#vp");
+tlL.innerHTML=TOUR.map(([f,t,u,d],i)=>`<li><button type="button" data-t="${i}"${i?"":' class="on"'}><b>${t}</b><i>${u}</i><span>${d}</span></button></li>`).join("");
+tlL.addEventListener("click",e=>{const b=e.target.closest("button[data-t]");if(!b)return;const [f,t,u]=TOUR[+b.dataset.t];
+$$("#tlL button").forEach(x=>x.classList.toggle("on",x===b));tImg.style.opacity=0;
+setTimeout(()=>{tImg.src="assets/img/"+f+".webp";tImg.alt="Dance Central Dubai "+t+" page";vp.scrollTop=0;$("#tUrl").textContent="dancecentraldubai.ae"+(u==="/"?"":u);tImg.style.opacity=1},200)});
 
 /* viewer */
 const vw=$("#vw"),vI=$("#vwI"),vC=$("#vwC"),vN=$("#vwN"),vT=$("#vwT");let cw=null,ci=0;
@@ -681,8 +709,8 @@ $$("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{try{await navi
 const tk=$("#tk");
 tk.addEventListener("submit",ev=>{ev.preventDefault();const f=new FormData(tk);
 if(!String(f.get("name")||"").trim()){$("#tkN").textContent="Please add your name first.";$("#f1").focus();return}
-const t="Hi Aarav! New enquiry from your portfolio:%0A"+[["Name",f.get("name")],["Business",f.get("biz")],["Need",f.get("type")],["Details",f.get("msg")]].filter(x=>String(x[1]||"").trim()).map(([k,v])=>k+": "+encodeURIComponent(v)).join("%0A");
-const url="https://wa.me/971509775564?text="+t;const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();
+const t="Hi Aarav! New enquiry from your portfolio:\n"+[["Name",f.get("name")],["Business",f.get("biz")],["Need",f.get("type")],["Details",f.get("msg")]].filter(x=>String(x[1]||"").trim()).map(([k,v])=>k+": "+String(v).trim()).join("\n");
+const url="https://wa.me/971509775564?text="+encodeURIComponent(t);const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();
 $("#tkN").innerHTML='If WhatsApp didn\'t open, <a href="'+url+'" target="_blank" rel="noopener" style="color:#b3125a">tap here</a>.'});
 
 /* rail buttons */
@@ -773,7 +801,7 @@ bt.to(lines,{clipPath:"inset(0 0% 0 0)",ease:"steps(18)",duration:.05,stagger:.0
 const mm=gsap.matchMedia();
 mm.add("(min-width: 1000px)",()=>{document.documentElement.classList.add("hzon");
 const dist=()=>rt.scrollWidth-innerWidth+80;
-const tw=gsap.to(rt,{x:()=>-dist(),ease:"none",scrollTrigger:{trigger:"#rail",start:"center center",end:()=>"+="+dist(),pin:".strip",scrub:1,invalidateOnRefresh:true}});
+const rpI=$("#rpI");const tw=gsap.to(rt,{x:()=>-dist(),ease:"none",onUpdate(){rpI.style.transform="scaleX("+this.progress().toFixed(3)+")"},scrollTrigger:{trigger:"#rail",start:"center center",end:()=>"+="+dist(),pin:".strip",scrub:1,invalidateOnRefresh:true}});
 rt.querySelectorAll(".cf").forEach(f=>gsap.from(f,{rotationY:-22,transformPerspective:900,opacity:.35,scale:.93,ease:"none",scrollTrigger:{trigger:f,containerAnimation:tw,start:"left right",end:"left 60%",scrub:true}}));
 ScrollTrigger.refresh();return()=>document.documentElement.classList.remove("hzon")});
 gsap.from(".cm",{y:80,opacity:0,stagger:.1,duration:1.2,ease:"expo.out",scrollTrigger:{trigger:".cmd",start:"top 86%"}});
@@ -800,7 +828,7 @@ gsap.utils.toArray(".jc").forEach(j=>{gsap.from(j.querySelector(".jc-fr"),{clipP
 gsap.from(j.querySelector(".jc-t"),{y:70,opacity:0,duration:1.3,ease:"expo.out",scrollTrigger:{trigger:j,start:"top 78%"}})});
 gsap.from(".ringw",{scale:.6,rotation:-120,opacity:0,duration:1.8,ease:"expo.out",scrollTrigger:{trigger:".ringw",start:"top 85%"}});
 gsap.from(".sv",{y:70,opacity:0,stagger:.08,duration:1.2,ease:"expo.out",scrollTrigger:{trigger:".svl",start:"top 85%"}});
-gsap.utils.toArray(".gi").forEach((g,i)=>gsap.from(g,{y:90,opacity:0,rotation:i%2?2:-2,duration:1.3,ease:"expo.out",scrollTrigger:{trigger:g,start:"top 96%"}}));
+gsap.from(".tr-v",{y:90,opacity:0,duration:1.4,ease:"expo.out",scrollTrigger:{trigger:".tour",start:"top 85%"}});gsap.from(".tr-v .phone",{y:120,rotation:5,opacity:0,duration:1.5,ease:"expo.out",scrollTrigger:{trigger:".tour",start:"top 75%"}});
 gsap.from(".tk",{rotation:-7,y:120,opacity:0,duration:1.6,ease:"expo.out",scrollTrigger:{trigger:".tk",start:"top 90%"}});
 
 /* cursor + magnetic */
@@ -809,7 +837,7 @@ const c=$("#cu"),r=$("#cuR"),t=$("#cuT");
 const xc=gsap.quickTo(c,"x",{duration:.1}),yc=gsap.quickTo(c,"y",{duration:.1}),xr=gsap.quickTo(r,"x",{duration:.45,ease:"power3"}),yr=gsap.quickTo(r,"y",{duration:.45,ease:"power3"});
 addEventListener("pointermove",e=>{xc(e.clientX);yc(e.clientY);xr(e.clientX);yr(e.clientY)});
 document.addEventListener("pointerover",e=>{const el=e.target;r.classList.remove("big");
-if(el.closest(".shot")){t.textContent="View";r.classList.add("big")}else if(el.closest(".rail-t")){t.textContent="Scroll";r.classList.add("big")}});
+if(el.closest(".shot")&&!el.closest(".vp,.ph-vp")){t.textContent="View";r.classList.add("big")}});
 $$(".btn,.r-nav button,.lk").forEach(b=>{const xb=gsap.quickTo(b,"x",{duration:.6,ease:"elastic.out(1,.4)"}),yb=gsap.quickTo(b,"y",{duration:.6,ease:"elastic.out(1,.4)"});
 b.addEventListener("pointermove",e=>{const q=b.getBoundingClientRect();xb((e.clientX-q.left-q.width/2)*.25);yb((e.clientY-q.top-q.height/2)*.25)});b.addEventListener("pointerleave",()=>{xb(0);yb(0)})});
 const pic=$(".pic");pic.addEventListener("pointermove",e=>{const q=pic.getBoundingClientRect();gsap.to(pic,{rotationY:(e.clientX-q.left-q.width/2)/q.width*8,rotationX:-(e.clientY-q.top-q.height/2)/q.height*6,transformPerspective:1400,duration:1,ease:"power3"})});
